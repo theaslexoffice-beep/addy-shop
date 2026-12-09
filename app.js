@@ -47,8 +47,11 @@
       geo_far: 'You seem to be about {k} km from the store, outside our 5 km delivery area. You can still send the order — Addy will confirm on WhatsApp.',
       geo_err: 'Couldn’t get your location. No problem — your address is enough.',
       geo_rm: 'Remove', geo_near: 'Nearest area: {a}',
-      order_wa: 'Order on WhatsApp',
-      fine: 'Send the order on WhatsApp, then pay by UPI — QR and UPI ID on the next screen. No cash on delivery. Once confirmed, an order can’t be changed.',
+      order_wa: 'Order on WhatsApp', place: 'Place order', placing: 'Placing your order…',
+      web_fail: 'Couldn’t place the order online. Please send it on WhatsApp instead — nothing is lost.',
+      placed_t: 'Order placed!', placed_h: 'Thank you! Your order is placed', placed_p: 'Addy will message you on WhatsApp to confirm. Keep your order code handy.',
+      your_order: 'Your order', deliver_to: 'Deliver to', ask_wa: 'Questions? WhatsApp Addy', shop_more: 'Continue shopping',
+      fine: 'Pay by UPI after placing the order — QR and UPI ID on the next screen. No cash on delivery. Once confirmed, an order can’t be changed.',
       sent_t: 'Almost done!', sent_h: 'Tap “Send” in WhatsApp', sent_p: 'Your order is ready in the WhatsApp chat with Addy. It’s placed only after you send that message.',
       pay_h: 'How to pay', pay_amt: 'Amount', pay_upi: 'UPI ID', copy: 'Copy', copied: 'UPI ID copied',
       pay_app: 'Pay ₹{x} with a UPI app', pay_qr_alt: 'Adwait Farms UPI QR code',
@@ -120,8 +123,11 @@
       geo_far: 'आप स्टोर से लगभग {k} किमी दूर लग रहे हैं, हमारे 5 किमी एरिया से बाहर। फिर भी ऑर्डर भेज सकते हैं — Addy WhatsApp पर कन्फ़र्म करेगा।',
       geo_err: 'लोकेशन नहीं मिल पाई। कोई बात नहीं — पता काफ़ी है।',
       geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}',
-      order_wa: 'WhatsApp पर ऑर्डर करें',
-      fine: 'WhatsApp पर ऑर्डर भेजें, फिर UPI से भुगतान करें — QR और UPI ID अगली स्क्रीन पर। कैश ऑन डिलीवरी नहीं। कन्फ़र्म होने के बाद ऑर्डर बदला नहीं जा सकता।',
+      order_wa: 'WhatsApp पर ऑर्डर करें', place: 'ऑर्डर करें', placing: 'ऑर्डर भेजा जा रहा है…',
+      web_fail: 'ऑनलाइन ऑर्डर नहीं हो पाया। कृपया WhatsApp पर भेजें — आपका कार्ट सुरक्षित है।',
+      placed_t: 'ऑर्डर हो गया!', placed_h: 'धन्यवाद! आपका ऑर्डर हो गया', placed_p: 'Addy WhatsApp पर कन्फ़र्म करेगा। अपना ऑर्डर कोड संभाल कर रखें।',
+      your_order: 'आपका ऑर्डर', deliver_to: 'डिलीवरी पता', ask_wa: 'कोई सवाल? Addy को WhatsApp करें', shop_more: 'और ख़रीदारी करें',
+      fine: 'ऑर्डर के बाद UPI से भुगतान करें — QR और UPI ID अगली स्क्रीन पर। कैश ऑन डिलीवरी नहीं। कन्फ़र्म होने के बाद ऑर्डर बदला नहीं जा सकता।',
       sent_t: 'बस एक कदम!', sent_h: 'WhatsApp में “Send” दबाएँ', sent_p: 'आपका ऑर्डर Addy की WhatsApp चैट में तैयार है। मैसेज भेजने के बाद ही ऑर्डर लगेगा।',
       pay_h: 'भुगतान कैसे करें', pay_amt: 'राशि', pay_upi: 'UPI ID', copy: 'कॉपी', copied: 'UPI ID कॉपी हो गई',
       pay_app: 'UPI ऐप से ₹{x} भुगतान करें', pay_qr_alt: 'अद्वैत फ़ार्म्स UPI QR कोड',
@@ -153,7 +159,7 @@
   };
 
   /* ---------- state ---------- */
-  var LS = { cart: 'addy.cart.v1', cust: 'addy.cust.v1', lang: 'addy.lang', snap: 'addy.snap.v1' };
+  var LS = { cart: 'addy.cart.v1', cust: 'addy.cust.v1', lang: 'addy.lang', snap: 'addy.snap.v1', order: 'addy.order.v1' };
   var D = null, P = {}, lang = 'en', cart = {}, sel = {}, view = null, order = null;
   var cust = { name: '', phone: '', loc: null, other: null, addr: '', geo: null };
   var $ = function (id) { return document.getElementById(id); };
@@ -471,12 +477,18 @@
       '<div class="f" id="fLoc"><div class="lb">' + t('area') + '</div><div id="locBox">' + locHtml() + '</div></div>' +
       '<div class="f" id="fAddr"><label for="cAddr">' + t('addr') + '</label><textarea class="inp" id="cAddr" rows="2" maxlength="160" autocomplete="street-address" placeholder="' + esc(t('addr_ph')) + '">' + esc(cust.addr) + '</textarea><div class="em">' + t('e_addr') + '</div></div>' +
       '<div class="f" id="geoBox">' + geoHtml() + '</div>' +
+      '<div class="hp" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" name="website" tabindex="-1" autocomplete="off"></div>' +
       '<div class="sum"><div><span>' + t('items_total') + ' (' + T0.n + ')</span><span>' + rs(T0.items) + '</span></div><div><span>' + t('delivery') + '</span><span>' + (T0.fee ? rs(T0.fee) : t('free')) + '</span></div><div class="g"><span>' + t('grand') + '</span><span>' + rs(T0.grand) + '</span></div></div>';
     footCheckout();
   }
   function footCheckout() {
     var blocked = cust.other == null && cust.loc && !cust.loc.ok;
-    $('shFoot').innerHTML = '<button type="button" class="btn wa-btn" data-act="order" aria-disabled="' + blocked + '">' + ic('wa', 22) + t('order_wa') + '</button><p class="fine">' + t('fine') + '</p>';
+    var web = !!endpoint() && !webFailed, h = '';
+    if (webFailed) h += '<div class="note warn" role="alert"><span class="e">📲</span><span>' + t('web_fail') + '</span></div>';
+    if (web) h += '<button type="button" class="btn" data-act="place" aria-disabled="' + blocked + '">' + t('place') + ' · ' + rs(totals().grand) + '</button>' +
+      '<button type="button" class="btn ghost wa-alt" data-act="order" aria-disabled="' + blocked + '">' + ic('wa', 20) + t('order_wa') + '</button>';
+    else h += '<button type="button" class="btn wa-btn" data-act="order" aria-disabled="' + blocked + '">' + ic('wa', 22) + t('order_wa') + '</button>';
+    $('shFoot').innerHTML = h + '<p class="fine">' + t('fine') + '</p>';
   }
   function readForm() {
     if ($('cName')) cust.name = $('cName').value.trim().replace(/\s+/g, ' ');
@@ -522,10 +534,62 @@
     m.push('Prices: ' + D.date);
     return m.join('\n');
   }
+  /* ---------- place the order on the site (Google Apps Script endpoint; WhatsApp is the fallback) ---------- */
+  var webFailed = false, placing = false;
+  function endpoint() { return Addy.endpoint || (D.site && D.site.order_endpoint) || ''; }
+  function payload(code) {
+    var T0 = totals();
+    return {
+      code: code, name: cust.name, phone: normPhone(cust.phone),
+      locality: cust.other != null ? cust.other : cust.loc.n, locality_km: cust.other != null ? '' : cust.loc.km, not_listed: cust.other != null,
+      address: cust.addr, lat: cust.geo && cust.geo.lat ? +cust.geo.lat.toFixed(6) : '', lon: cust.geo && cust.geo.lon ? +cust.geo.lon.toFixed(6) : '',
+      items: T0.lines.map(function (l) { return { sku: l.v.sku, name: l.p.name, pack: l.v.l, qty: l.q, price: l.v.p }; }),
+      items_total: T0.items, delivery: T0.fee, grand_total: T0.grand, slot: SLOT_MSG[slot()], prices_date: D.date,
+      lang: lang, client_ts: new Date().toISOString(), ua: (navigator.userAgent || '').slice(0, 160),
+      website: ($('cWebsite') && $('cWebsite').value) || ''
+    };
+  }
+  function placeWeb() {
+    if (placing || (cust.other == null && cust.loc && !cust.loc.ok)) return;
+    if (!validate()) return;
+    var url = endpoint(); if (!url) return placeOrder();
+    var T0 = totals(), code = orderCode(), body = JSON.stringify(payload(code));
+    var snapLines = T0.lines.map(function (l) { return { n: pname(l.p), l: l.v.l, q: l.q, t: l.t }; });
+    placing = true;
+    var b = document.querySelector('[data-act="place"]'); if (b) { b.disabled = true; b.textContent = t('placing'); }
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, redirect: 'follow', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        clearTimeout(tm); placing = false;
+        if (!j || !j.ok || !j.code) throw 0;
+        order = { code: j.code, total: T0.grand, items: T0.items, fee: T0.fee, lines: snapLines, web: true,
+          addr: cust.addr + ', ' + (cust.other != null ? cust.other : cust.loc.n), slot: slot() };
+        var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard);
+        renderPlaced();
+      })
+      .catch(function () { clearTimeout(tm); placing = false; webFailed = true; footCheckout(); toast(t('web_fail')); });
+  }
+  function renderPlaced() {
+    openSheet('placed', t('placed_t'), false);
+    var h = '<div class="done"><div class="e">✅</div><h3>' + t('placed_h') + '</h3><p>' + t('placed_p') + '</p><code>#' + order.code + '</code></div>' +
+      '<h4 class="sum-h">' + t('your_order') + '</h4><div class="sum">';
+    order.lines.forEach(function (l) { h += '<div><span>' + l.q + ' × ' + esc(l.n) + ' (' + esc(l.l) + ')</span><span>' + rs(l.t) + '</span></div>'; });
+    h += '<div><span>' + t('delivery') + '</span><span>' + (order.fee ? rs(order.fee) : t('free')) + '</span></div><div class="g"><span>' + t('grand') + '</span><span>' + rs(order.total) + '</span></div></div>' +
+      '<div class="note"><span class="e">📍</span><span><b>' + t('deliver_to') + ':</b> ' + esc(order.addr) + '</span></div>' +
+      '<div class="note"><span class="e">🛵</span><span>' + t('slot_' + order.slot) + '</span></div>' + payHtml();
+    $('shBody').innerHTML = h;
+    $('shFoot').innerHTML = '<button type="button" class="btn" data-act="placed-done">' + t('shop_more') + '</button>' +
+      '<a class="btn ghost wa-alt" target="_blank" rel="noopener" href="' + wa('Hi Addy, about my web order #' + order.code) + '">' + ic('wa', 20) + t('ask_wa') + '</a>';
+  }
   function placeOrder() {
     if (cust.other == null && cust.loc && !cust.loc.ok) return;
     if (!validate()) return;
-    var code = orderCode(), msg = buildMessage(code);
+    /* Re-tapping "Order on WhatsApp" (e.g. after Back) must not mint a new code for the same order:
+       reuse the last code while the order body is unchanged; it survives reloads until "sent-done". */
+    var last = load(LS.order, null), code = last && last.code && buildMessage(last.code) === last.msg ? last.code : orderCode(),
+      msg = buildMessage(code);
+    save(LS.order, { code: code, msg: msg });
     order = { code: code, url: wa(msg), msg: msg, total: totals().grand };
     renderSent();
     if (!Addy.dry) { var w = null; try { w = window.open(order.url, '_blank'); } catch (e) { } if (!w) location.href = order.url; }
@@ -586,13 +650,15 @@
     },
     'geo-rm': function () { cust.geo = null; refreshGeo(); },
     order: function () { placeOrder(); },
+    place: function () { placeWeb(); },
+    'placed-done': function () { order = null; closeSheet(); scrollTo(0, 0); },
     'copy-upi': function () {
       var v = D.pay && D.pay.upi; if (!v) return;
       function ok() { toast(t('copied')); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, fallback); else fallback();
       function fallback() { var a = document.createElement('textarea'); a.value = v; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { } document.body.removeChild(a); }
     },
-    'sent-done': function () { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); order = null; closeSheet(); scrollTo(0, 0); }
+    'sent-done': function () { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); order = null; save(LS.order, null); closeSheet(); scrollTo(0, 0); }
   };
   function setGeo(lat, lon) {
     var d = hav(D.store.lat, D.store.lon, lat, lon);
@@ -652,7 +718,7 @@
     if (pid && P[pid]) { var el = document.querySelector('.card[data-id="' + pid + '"]'); if (el) el.scrollIntoView({ block: 'center' }); renderProduct(pid); }
     else if (h && $(h)) { setTimeout(function () { $(h).scrollIntoView(); setChip(h); }, 0); }
     setInterval(function () { if (!view) renderStatic(); }, 5 * 60000);  // keep the delivery message honest across 11 AM / 10 PM
-    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, refresh: function () { renderStatic(); renderList(); renderBar(); } };
+    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, placeWeb: placeWeb, refresh: function () { renderStatic(); renderList(); renderBar(); } };
     document.dispatchEvent(new Event('addy:ready'));
   }
   fetch('data/catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function (e) {
