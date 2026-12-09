@@ -11,7 +11,7 @@
       prices_asof: 'Prices as of {d}',
       search_ph: 'Search aloo, seb, palak…',
       all: 'All', items: '{n} items', item1: '1 item',
-      add: 'ADD', sold_out: 'Sold out today', so_note: 'Not on today’s list. Back soon.',
+      add: 'ADD', sold_out: 'Sold out today', so_note: 'Not on today’s list. Back soon.', so_office: 'Sold out for today. Back soon.',
       ask: 'Ask for tomorrow', per_kg: '₹{p}/kg', only: 'Pack: {l}',
       view_cart: 'View cart', in_cart: '{n} in cart',
       nudge_more: 'Add ₹{x} more for FREE delivery', nudge_free: '🎉 Yay! FREE delivery unlocked',
@@ -47,6 +47,9 @@
       geo_far: 'You seem to be about {k} km from the store, outside our 5 km delivery area. You can still send the order — Addy will confirm on WhatsApp.',
       geo_err: 'Couldn’t get your location. No problem — your address is enough.',
       geo_rm: 'Remove', geo_near: 'Nearest area: {a}',
+      again_h: 'Order again', again_s: 'Your last order · {d} · {n} items', again_btn: 'Order again',
+      again_skip: 'Not available today, skipped: {list}', again_none: 'None of these items are available today.',
+      again_done: 'Added to cart at today’s prices.',
       order_wa: 'Order on WhatsApp', place: 'Order here on website', placing: 'Placing your order…',
       web_fail: 'Couldn’t place the order online. Please send it on WhatsApp instead — nothing is lost.',
       placed_t: 'Order placed!', placed_h: 'Thank you! Your order is placed', placed_p: 'Addy will message you on WhatsApp to confirm. Keep your order code handy.',
@@ -87,7 +90,7 @@
       prices_asof: '{d} से लागू दाम',
       search_ph: 'खोजें — आलू, सेब, पालक…',
       all: 'सभी', items: '{n} आइटम', item1: '1 आइटम',
-      add: 'जोड़ें', sold_out: 'आज उपलब्ध नहीं', so_note: 'आज की लिस्ट में नहीं है। जल्द आएगा।',
+      add: 'जोड़ें', sold_out: 'आज उपलब्ध नहीं', so_note: 'आज की लिस्ट में नहीं है। जल्द आएगा।', so_office: 'आज के लिए ख़त्म हो गया। जल्द आएगा।',
       ask: 'कल के लिए पूछें', per_kg: '₹{p}/किलो', only: 'पैक: {l}',
       view_cart: 'कार्ट देखें', in_cart: 'कार्ट में {n}',
       nudge_more: 'फ़्री डिलीवरी के लिए ₹{x} और जोड़ें', nudge_free: '🎉 बधाई! डिलीवरी फ़्री हो गई',
@@ -123,6 +126,9 @@
       geo_far: 'आप स्टोर से लगभग {k} किमी दूर लग रहे हैं, हमारे 5 किमी एरिया से बाहर। फिर भी ऑर्डर भेज सकते हैं — Addy WhatsApp पर कन्फ़र्म करेगा।',
       geo_err: 'लोकेशन नहीं मिल पाई। कोई बात नहीं — पता काफ़ी है।',
       geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}',
+      again_h: 'फिर से ऑर्डर करें', again_s: 'आपका पिछला ऑर्डर · {d} · {n} आइटम', again_btn: 'फिर से ऑर्डर करें',
+      again_skip: 'आज उपलब्ध नहीं, छोड़ दिए: {list}', again_none: 'इनमें से कोई भी आइटम आज उपलब्ध नहीं है।',
+      again_done: 'आज के दाम पर कार्ट में जोड़ दिया।',
       order_wa: 'WhatsApp पर ऑर्डर करें', place: 'यहीं वेबसाइट पर ऑर्डर करें', placing: 'ऑर्डर भेजा जा रहा है…',
       web_fail: 'ऑनलाइन ऑर्डर नहीं हो पाया। कृपया WhatsApp पर भेजें — आपका कार्ट सुरक्षित है।',
       placed_t: 'ऑर्डर हो गया!', placed_h: 'धन्यवाद! आपका ऑर्डर हो गया', placed_p: 'Addy WhatsApp पर कन्फ़र्म करेगा। अपना ऑर्डर कोड संभाल कर रखें।',
@@ -159,7 +165,7 @@
   };
 
   /* ---------- state ---------- */
-  var LS = { cart: 'addy.cart.v1', cust: 'addy.cust.v1', lang: 'addy.lang', snap: 'addy.snap.v1', order: 'addy.order.v1' };
+  var LS = { cart: 'addy.cart.v1', cust: 'addy.cust.v1', lang: 'addy.lang', snap: 'addy.snap.v1', order: 'addy.order.v1', last: 'addy.last.v1' };
   var D = null, P = {}, lang = 'en', cart = {}, sel = {}, view = null, order = null;
   var cust = { name: '', phone: '', loc: null, other: null, addr: '', geo: null };
   var $ = function (id) { return document.getElementById(id); };
@@ -233,7 +239,7 @@
     var h = '<button type="button" class="ph" data-act="open" data-id="' + p.id + '" style="background:' + (p.bg || '') + '" aria-label="' + esc(p.name) + '">' + photo(p, eager) + '</button>';
     if (p.out) {
       return h + '<span class="so">' + t('sold_out') + '</span><div class="cb"><div class="nm">' + esc(pname(p)) + '</div><div class="sub">' + esc(psub(p)) + '</div>' +
-        '<div class="so-note">' + t('so_note') + '</div><a class="ask" target="_blank" rel="noopener" href="' + wa('Hi Addy, is ' + p.name + ' available tomorrow?') + '">' + ic('wa', 16) + t('ask') + '</a></div>';
+        '<div class="so-note">' + t(p.so === 'office' ? 'so_office' : 'so_note') + '</div><a class="ask" target="_blank" rel="noopener" href="' + wa('Hi Addy, is ' + p.name + ' available tomorrow?') + '">' + ic('wa', 16) + t('ask') + '</a></div>';
     }
     var i = sel[p.id] || 0, v = p.v[i], n = pqty(p);
     if (n) h += '<span class="badge" aria-label="' + esc(t('in_cart', { n: n })) + '">' + n + '</span>';
@@ -384,7 +390,7 @@
       '<div class="pd-h"><div><h3>' + esc(pname(p)) + '</h3><p>' + esc(psub(p)) + '</p></div>' +
       '<button type="button" class="btn ghost sm" data-act="share" data-id="' + p.id + '">' + ic('wa', 18) + t('share_t') + '</button></div>';
     if (p.out) {
-      h += '<div class="note warn"><span class="e">🌱</span><span><b>' + t('sold_out') + '.</b> ' + t('so_note') + '</span></div>';
+      h += '<div class="note warn"><span class="e">🌱</span><span><b>' + t('sold_out') + '.</b> ' + t(p.so === 'office' ? 'so_office' : 'so_note') + '</span></div>';
     } else {
       p.v.forEach(function (v) {
         var pk = perKg(v, p);
@@ -413,6 +419,7 @@
       return;
     }
     var h = '';
+    if (againNote) { h += '<div class="note' + (againNote === t('again_done') ? '' : ' warn') + '" role="status"><span class="e">↻</span><span>' + esc(againNote) + '</span></div>'; againNote = ''; }
     if (T0.more) h += '<div class="note warn"><span class="e">🎁</span><span>' + t('nudge_more', { x: T0.more.toLocaleString('en-IN') }) + '</span></div>';
     else h += '<div class="note"><span class="e">🎉</span><span>' + t('nudge_free').replace('🎉 ', '') + '</span></div>';
     T0.lines.forEach(function (l) {
@@ -565,6 +572,7 @@
         if (!j || !j.ok || !j.code) throw 0;
         order = { code: j.code, total: T0.grand, items: T0.items, fee: T0.fee, lines: snapLines, web: true,
           addr: cust.addr + ', ' + (cust.other != null ? cust.other : cust.loc.n), slot: slot() };
+        rememberOrder(j.code, 'web');
         var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard);
         renderPlaced();
       })
@@ -582,6 +590,53 @@
     $('shFoot').innerHTML = '<button type="button" class="btn" data-act="placed-done">' + t('shop_more') + '</button>' +
       '<a class="btn ghost wa-alt" target="_blank" rel="noopener" href="' + wa('Hi Addy, about my web order #' + order.code) + '">' + ic('wa', 20) + t('ask_wa') + '</a>';
   }
+  /* ---------- "Order again": the last order placed on this phone (website or WhatsApp path) ---------- */
+  function rememberOrder(code, via) {
+    var T0 = totals();
+    save(LS.last, { code: code, via: via, at: new Date().toISOString(), total: T0.grand,
+      items: T0.lines.map(function (l) { return { id: l.p.id, l: l.v.l, q: l.q, n: l.p.name }; }),
+      cust: { name: cust.name, phone: cust.phone, loc: cust.loc && cust.loc.n, other: cust.other, addr: cust.addr } });
+    renderAgain();
+  }
+  var againNote = '';
+  function renderAgain() {
+    var el = $('again'), L = load(LS.last, null);
+    if (!el) return;
+    if (!L || !L.items || !L.items.length) { el.hidden = true; el.innerHTML = ''; return; }
+    var n = 0, th = '';
+    L.items.forEach(function (it) { n += it.q; });
+    L.items.slice(0, 5).forEach(function (it) {
+      var p = P[it.id];
+      th += p && p.img ? '<img src="' + p.img + '" width="40" height="40" alt="" loading="lazy">' : '<span class="th">' + (p ? catEmoji(p) : '🧺') + '</span>';
+    });
+    var names = L.items.map(function (it) { var p = P[it.id]; return p ? pname(p) : it.n; }).join(', ');
+    el.hidden = false;
+    el.innerHTML = '<div class="again-t"><b>↻ ' + t('again_h') + '</b><small>' + esc(t('again_s', { d: fmtDate(L.at.slice(0, 10)), n: n })) + '</small></div>' +
+      '<div class="again-th">' + th + '</div><p class="again-n">' + esc(names) + '</p>' +
+      '<button type="button" class="btn sm" data-act="again">' + t('again_btn') + '</button>';
+  }
+  function orderAgain() {
+    var L = load(LS.last, null); if (!L) return;
+    var added = 0, skipped = [];
+    L.items.forEach(function (it) {
+      var p = P[it.id], v = p && !p.out && p.v.filter(function (x) { return x.l === it.l; })[0];
+      if (v) { cart[key(p.id, v.l)] = Math.min(99, Math.max(qty(p.id, v.l), it.q)); added++; updCard(p.id); }
+      else skipped.push(p ? pname(p) + (p.out ? '' : ' ' + it.l) : it.n);
+    });
+    save(LS.cart, cart); snap(); renderBar();
+    var c = L.cust || {};   // refill saved details where the form is empty
+    if (!cust.name && c.name) cust.name = c.name;
+    if (!cust.phone && c.phone) cust.phone = c.phone;
+    if (!cust.addr && c.addr) cust.addr = c.addr;
+    if (!cust.loc && cust.other == null) {
+      if (c.loc) cust.loc = D.localities.filter(function (l) { return l.n === c.loc; })[0] || null;
+      else if (c.other != null) cust.other = c.other;
+    }
+    save(LS.cust, { name: cust.name, phone: cust.phone, loc: cust.loc && cust.loc.n, other: cust.other, addr: cust.addr });
+    if (!added) { toast(t('again_none') + (skipped.length ? ' (' + skipped.join(', ') + ')' : '')); return; }
+    againNote = skipped.length ? t('again_skip', { list: skipped.join(', ') }) : t('again_done');
+    renderCart();
+  }
   function placeOrder() {
     if (cust.other == null && cust.loc && !cust.loc.ok) return;
     if (!validate()) return;
@@ -590,6 +645,7 @@
     var last = load(LS.order, null), code = last && last.code && buildMessage(last.code) === last.msg ? last.code : orderCode(),
       msg = buildMessage(code);
     save(LS.order, { code: code, msg: msg });
+    rememberOrder(code, 'whatsapp');
     order = { code: code, url: wa(msg), msg: msg, total: totals().grand };
     renderSent();
     if (!Addy.dry) { var w = null; try { w = window.open(order.url, '_blank'); } catch (e) { } if (!w) location.href = order.url; }
@@ -638,7 +694,7 @@
     close: function () { if (view === 'checkout') readForm(); closeSheet(); },
     clear: function () { if (confirm(t('clear_q'))) { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); renderCart(true); } },
     clearq: function () { $('q').value = ''; renderList(); $('q').focus(); },
-    lang: function () { lang = lang === 'en' ? 'hi' : 'en'; save(LS.lang, lang); var y = scrollY; renderStatic(); renderChips(); renderList(); renderBar(); scrollTo(0, y); },
+    lang: function () { lang = lang === 'en' ? 'hi' : 'en'; save(LS.lang, lang); var y = scrollY; renderStatic(); renderChips(); renderList(); renderAgain(); renderBar(); scrollTo(0, y); },
     loc: function (b) { readForm(); cust.loc = D.localities.filter(function (l) { return l.n === b.dataset.n; })[0]; cust.other = null; refreshLoc(); if (cust.loc.ok && $('cAddr') && !cust.addr) $('cAddr').focus(); },
     'loc-other': function () { readForm(); cust.loc = null; cust.other = ($('cLocQ') && $('cLocQ').value.trim()) || ''; refreshLoc(); $('cOther').focus(); },
     'loc-reset': function () { readForm(); cust.loc = null; cust.other = null; refreshLoc(); $('cLocQ').focus(); },
@@ -650,6 +706,7 @@
     },
     'geo-rm': function () { cust.geo = null; refreshGeo(); },
     order: function () { placeOrder(); },
+    again: function () { orderAgain(); },
     place: function () { placeWeb(); },
     'placed-done': function () { order = null; closeSheet(); scrollTo(0, 0); },
     'copy-upi': function () {
@@ -713,12 +770,12 @@
     var c = load(LS.cust, null);
     if (c) { cust.name = c.name || ''; cust.phone = c.phone || ''; cust.addr = c.addr || ''; cust.other = c.other == null ? null : c.other; cust.loc = D.localities.filter(function (l) { return l.n === c.loc; })[0] || null; }
     reconcile();
-    renderStatic(); renderChips(); renderList(); renderBar();
+    renderStatic(); renderChips(); renderList(); renderBar(); renderAgain();
     var pid = qs.get('p'), h = location.hash.slice(1);
     if (pid && P[pid]) { var el = document.querySelector('.card[data-id="' + pid + '"]'); if (el) el.scrollIntoView({ block: 'center' }); renderProduct(pid); }
     else if (h && $(h)) { setTimeout(function () { $(h).scrollIntoView(); setChip(h); }, 0); }
     setInterval(function () { if (!view) renderStatic(); }, 5 * 60000);  // keep the delivery message honest across 11 AM / 10 PM
-    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, placeWeb: placeWeb, refresh: function () { renderStatic(); renderList(); renderBar(); } };
+    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, placeWeb: placeWeb, renderAgain: renderAgain, refresh: function () { renderStatic(); renderList(); renderBar(); } };
     document.dispatchEvent(new Event('addy:ready'));
   }
   fetch('data/catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function (e) {
