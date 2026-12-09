@@ -47,7 +47,7 @@
       geo_far: 'You seem to be about {k} km from the store, outside our 5 km delivery area. You can still send the order — Addy will confirm on WhatsApp.',
       geo_err: 'Couldn’t get your location. No problem — your address is enough.',
       geo_rm: 'Remove', geo_near: 'Nearest area: {a}',
-      order_wa: 'Order on WhatsApp', place: 'Place order', placing: 'Placing your order…',
+      order_wa: 'Order on WhatsApp', place: 'Order here on website', placing: 'Placing your order…',
       web_fail: 'Couldn’t place the order online. Please send it on WhatsApp instead — nothing is lost.',
       placed_t: 'Order placed!', placed_h: 'Thank you! Your order is placed', placed_p: 'Addy will message you on WhatsApp to confirm. Keep your order code handy.',
       your_order: 'Your order', deliver_to: 'Deliver to', ask_wa: 'Questions? WhatsApp Addy', shop_more: 'Continue shopping',
@@ -123,7 +123,7 @@
       geo_far: 'आप स्टोर से लगभग {k} किमी दूर लग रहे हैं, हमारे 5 किमी एरिया से बाहर। फिर भी ऑर्डर भेज सकते हैं — Addy WhatsApp पर कन्फ़र्म करेगा।',
       geo_err: 'लोकेशन नहीं मिल पाई। कोई बात नहीं — पता काफ़ी है।',
       geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}',
-      order_wa: 'WhatsApp पर ऑर्डर करें', place: 'ऑर्डर करें', placing: 'ऑर्डर भेजा जा रहा है…',
+      order_wa: 'WhatsApp पर ऑर्डर करें', place: 'यहीं वेबसाइट पर ऑर्डर करें', placing: 'ऑर्डर भेजा जा रहा है…',
       web_fail: 'ऑनलाइन ऑर्डर नहीं हो पाया। कृपया WhatsApp पर भेजें — आपका कार्ट सुरक्षित है।',
       placed_t: 'ऑर्डर हो गया!', placed_h: 'धन्यवाद! आपका ऑर्डर हो गया', placed_p: 'Addy WhatsApp पर कन्फ़र्म करेगा। अपना ऑर्डर कोड संभाल कर रखें।',
       your_order: 'आपका ऑर्डर', deliver_to: 'डिलीवरी पता', ask_wa: 'कोई सवाल? Addy को WhatsApp करें', shop_more: 'और ख़रीदारी करें',
@@ -530,7 +530,7 @@
         ' (~' + cust.geo.d.toFixed(1) + ' km from store' + (cust.geo.d > D.store.radius_km ? ', OUTSIDE 5 km — please confirm' : '') + ')');
     }
     m.push('Slot: ' + SLOT_MSG[slot()]);
-    m.push('Payment: UPI after invoice');
+    m.push('Payment: UPI (prepaid)');
     m.push('Prices: ' + D.date);
     return m.join('\n');
   }
