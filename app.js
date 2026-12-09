@@ -19,7 +19,7 @@
       f_slot_early: 'Delivery today', f_slot_early_s: 'between 12–1 PM',
       f_slot_late: 'Delivery tomorrow', f_slot_late_s: 'between 12–1 PM',
       f_free: 'FREE delivery', f_free_s: 'on ₹1000+ · else ₹50',
-      f_pay: 'Pay by UPI', f_pay_s: 'after the invoice · no COD',
+      f_pay: 'Pay by UPI', f_pay_s: 'prepaid · no COD',
       f_area: 'Within 5 km', f_area_s: 'of Vidya Nagar store',
       no_res: 'Nothing found for “{q}”', no_res_s: 'Try another spelling, or ask Addy — we may have it in the store.',
       ask_addy: 'Ask Addy on WhatsApp',
@@ -48,8 +48,14 @@
       geo_err: 'Couldn’t get your location. No problem — your address is enough.',
       geo_rm: 'Remove', geo_near: 'Nearest area: {a}',
       order_wa: 'Order on WhatsApp',
-      fine: 'No payment now. Addy confirms, sends the invoice, then you pay by UPI. Once confirmed, an order can’t be changed.',
+      fine: 'Send the order on WhatsApp, then pay by UPI — QR and UPI ID on the next screen. No cash on delivery. Once confirmed, an order can’t be changed.',
       sent_t: 'Almost done!', sent_h: 'Tap “Send” in WhatsApp', sent_p: 'Your order is ready in the WhatsApp chat with Addy. It’s placed only after you send that message.',
+      pay_h: 'How to pay', pay_amt: 'Amount', pay_upi: 'UPI ID', copy: 'Copy', copied: 'UPI ID copied',
+      pay_app: 'Pay ₹{x} with a UPI app', pay_qr_alt: 'Adwait Farms UPI QR code',
+      pay_steps: ['Open any UPI app — GPay, PhonePe, Paytm or BHIM. / Koi bhi UPI app kholiye — GPay, PhonePe, Paytm ya BHIM.',
+        'Scan the QR or enter the UPI ID. / QR scan kijiye ya UPI ID daaliye.',
+        'Pay ₹{x} and note your order code #{c}. / ₹{x} pay kijiye aur apna order code #{c} note kar lijiye.'],
+      pay_note: 'Your order will be dispatched after payment confirmation. You will get a call from our team.',
       sent_again: 'Open WhatsApp again', sent_done: 'I’ve sent it — clear my cart', sent_edit: 'Go back and edit',
       price_chg: 'Prices updated for today — your cart has been refreshed.',
       removed: '{n} item(s) not available today were removed from your cart.',
@@ -58,7 +64,7 @@
       foot: ['Home delivery in Bilaspur only — within 5 km of our store.',
         'Delivery is FREE on ₹1000 or more, otherwise ₹50.',
         'Riders go out 11 AM – 10 PM. Order 11 AM – 10 PM: same day, usually in 1–2 hours. Order after 10 PM: delivered 12–1 PM.',
-        'Payment is by UPI only, after we send the invoice. No cash on delivery.',
+        'Payment is by UPI only (prepaid). No cash on delivery. Orders are dispatched after payment is confirmed.',
         'Once an order is confirmed it can’t be changed.',
         'Not happy with the quality? Send a photo on WhatsApp — our office will sort it out.'],
       foot_store: 'Store', foot_wa: 'WhatsApp', foot_hours: 'Hours',
@@ -86,7 +92,7 @@
       f_slot_early: 'आज डिलीवरी', f_slot_early_s: 'दोपहर 12–1 बजे',
       f_slot_late: 'कल डिलीवरी', f_slot_late_s: 'दोपहर 12–1 बजे',
       f_free: 'फ़्री डिलीवरी', f_free_s: '₹1000+ पर · वरना ₹50',
-      f_pay: 'UPI से भुगतान', f_pay_s: 'बिल आने के बाद · COD नहीं',
+      f_pay: 'UPI से भुगतान', f_pay_s: 'प्रीपेड · COD नहीं',
       f_area: '5 किमी के अंदर', f_area_s: 'विद्या नगर स्टोर से',
       no_res: '“{q}” नहीं मिला', no_res_s: 'दूसरी स्पेलिंग आज़माएँ, या Addy से पूछें — हो सकता है स्टोर में हो।',
       ask_addy: 'Addy से WhatsApp पर पूछें',
@@ -115,8 +121,14 @@
       geo_err: 'लोकेशन नहीं मिल पाई। कोई बात नहीं — पता काफ़ी है।',
       geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}',
       order_wa: 'WhatsApp पर ऑर्डर करें',
-      fine: 'अभी कोई भुगतान नहीं। Addy कन्फ़र्म करके बिल भेजेगा, फिर UPI से भुगतान। कन्फ़र्म होने के बाद ऑर्डर बदला नहीं जा सकता।',
+      fine: 'WhatsApp पर ऑर्डर भेजें, फिर UPI से भुगतान करें — QR और UPI ID अगली स्क्रीन पर। कैश ऑन डिलीवरी नहीं। कन्फ़र्म होने के बाद ऑर्डर बदला नहीं जा सकता।',
       sent_t: 'बस एक कदम!', sent_h: 'WhatsApp में “Send” दबाएँ', sent_p: 'आपका ऑर्डर Addy की WhatsApp चैट में तैयार है। मैसेज भेजने के बाद ही ऑर्डर लगेगा।',
+      pay_h: 'भुगतान कैसे करें', pay_amt: 'राशि', pay_upi: 'UPI ID', copy: 'कॉपी', copied: 'UPI ID कॉपी हो गई',
+      pay_app: 'UPI ऐप से ₹{x} भुगतान करें', pay_qr_alt: 'अद्वैत फ़ार्म्स UPI QR कोड',
+      pay_steps: ['कोई भी UPI ऐप खोलें — GPay, PhonePe, Paytm या BHIM।',
+        'QR स्कैन करें या UPI ID डालें।',
+        '₹{x} भुगतान करें और अपना ऑर्डर कोड #{c} नोट कर लें।'],
+      pay_note: 'भुगतान कन्फ़र्म होते ही ऑर्डर भेजा जाएगा। हमारी टीम आपको कॉल करेगी।',
       sent_again: 'WhatsApp फिर खोलें', sent_done: 'भेज दिया — कार्ट खाली करें', sent_edit: 'वापस जाकर बदलें',
       price_chg: 'आज के दाम अपडेट हुए — आपका कार्ट रीफ़्रेश कर दिया गया है।',
       removed: '{n} आइटम आज उपलब्ध नहीं, कार्ट से हटा दिए गए।',
@@ -125,7 +137,7 @@
       foot: ['होम डिलीवरी सिर्फ़ बिलासपुर में — स्टोर से 5 किमी के अंदर।',
         '₹1000 या ज़्यादा पर डिलीवरी फ़्री, वरना ₹50।',
         'राइडर सुबह 11 से रात 10 बजे तक। 11 से 10 के बीच ऑर्डर: उसी दिन, आमतौर पर 1–2 घंटे में। रात 10 के बाद: दोपहर 12–1 बजे डिलीवरी।',
-        'भुगतान सिर्फ़ UPI से, बिल भेजने के बाद। कैश ऑन डिलीवरी नहीं।',
+        'भुगतान सिर्फ़ UPI से (प्रीपेड)। कैश ऑन डिलीवरी नहीं। भुगतान कन्फ़र्म होने के बाद ऑर्डर भेजा जाता है।',
         'कन्फ़र्म होने के बाद ऑर्डर बदला नहीं जा सकता।',
         'क्वालिटी से ख़ुश नहीं? WhatsApp पर फ़ोटो भेजें — हमारा ऑफ़िस देख लेगा।'],
       foot_store: 'स्टोर', foot_wa: 'WhatsApp', foot_hours: 'समय',
@@ -514,15 +526,29 @@
     if (cust.other == null && cust.loc && !cust.loc.ok) return;
     if (!validate()) return;
     var code = orderCode(), msg = buildMessage(code);
-    order = { code: code, url: wa(msg), msg: msg };
+    order = { code: code, url: wa(msg), msg: msg, total: totals().grand };
     renderSent();
     if (!Addy.dry) { var w = null; try { w = window.open(order.url, '_blank'); } catch (e) { } if (!w) location.href = order.url; }
+  }
+  /* How to pay (owner decision 2026-12-09): QR + UPI ID + steps on the "sent" screen. Never asks for a screenshot. */
+  function payHtml() {
+    var P0 = D.pay; if (!P0 || !P0.upi) return '';
+    var x = Number(order.total).toLocaleString('en-IN'), link = 'upi://pay?pa=' + encodeURIComponent(P0.upi) + '&pn=' + encodeURIComponent(P0.pn) +
+      '&am=' + order.total + '&cu=INR&tn=' + encodeURIComponent('Order ' + order.code);
+    return '<section class="pay" aria-labelledby="payH"><h3 id="payH">' + t('pay_h') + '</h3>' +
+      '<div class="pay-amt"><span>' + t('pay_amt') + '</span><b>' + rs(order.total) + '</b></div>' +
+      (P0.qr ? '<img class="pay-qr" src="' + P0.qr + '" width="280" height="303" alt="' + esc(t('pay_qr_alt')) + '">' : '') +
+      '<div class="pay-id"><span><small>' + t('pay_upi') + '</small><b id="upiId">' + esc(P0.upi) + '</b></span>' +
+      '<button type="button" class="btn ghost sm" data-act="copy-upi">' + t('copy') + '</button></div>' +
+      '<a class="btn pay-app" href="' + esc(link) + '">' + t('pay_app', { x: x }) + '</a>' +
+      '<ol class="pay-steps">' + t('pay_steps').map(function (s) { return '<li>' + esc(s.replace(/\{x\}/g, x).replace(/\{c\}/g, order.code)) + '</li>'; }).join('') + '</ol>' +
+      '<div class="note"><span class="e">🛵</span><span>' + t('pay_note') + '</span></div></section>';
   }
   function renderSent() {
     openSheet('sent', t('sent_t'), true);
     $('shBody').innerHTML = '<div class="done"><div class="e">📲</div><h3>' + t('sent_h') + '</h3><p>' + t('sent_p') + '</p><code>#' + order.code + '</code>' +
-      '<a class="btn" href="' + esc(order.url) + '" target="_blank" rel="noopener">' + ic('wa', 22) + t('sent_again') + '</a>' +
-      '<button type="button" class="btn ghost" data-act="sent-done">' + t('sent_done') + '</button></div>';
+      '<a class="btn" href="' + esc(order.url) + '" target="_blank" rel="noopener">' + ic('wa', 22) + t('sent_again') + '</a></div>' + payHtml() +
+      '<div class="done"><button type="button" class="btn ghost" data-act="sent-done">' + t('sent_done') + '</button></div>';
     $('shFoot').innerHTML = '';
   }
 
@@ -560,6 +586,12 @@
     },
     'geo-rm': function () { cust.geo = null; refreshGeo(); },
     order: function () { placeOrder(); },
+    'copy-upi': function () {
+      var v = D.pay && D.pay.upi; if (!v) return;
+      function ok() { toast(t('copied')); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, fallback); else fallback();
+      function fallback() { var a = document.createElement('textarea'); a.value = v; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { } document.body.removeChild(a); }
+    },
     'sent-done': function () { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); order = null; closeSheet(); scrollTo(0, 0); }
   };
   function setGeo(lat, lon) {

@@ -257,3 +257,16 @@ body.searching .hero{display:none}
 .foot .fi .todo{color:var(--amber-ink);background:var(--amber-bg);border-radius:6px;padding:1px 6px;display:inline-block}
 .foot .pn{font-size:12.5px;margin-bottom:10px}
 .foot .fi .lic{display:block;font-size:11.5px;color:var(--muted)}
+/* how to pay (sent screen) */
+.pay{margin:16px 0 4px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);text-align:center}
+.pay h3{font-size:18px;margin-bottom:10px}
+.pay-amt{display:flex;justify-content:space-between;align-items:baseline;background:var(--gold-bg);color:var(--gold-ink);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.pay-amt b{font-size:20px;color:var(--ink)}
+.pay-qr{display:block;width:min(260px,80%);height:auto;margin:0 auto 12px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.pay-id{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.pay-id small{display:block;color:var(--muted);font-size:12px}
+.pay-id b{font-size:13.5px;overflow-wrap:anywhere;letter-spacing:-.1px}
+.pay-app{margin-bottom:12px}
+.pay-steps{text-align:left;padding-left:20px;margin:0 0 12px;font-size:14px;line-height:1.5;list-style:decimal}
+.pay-steps li{margin:4px 0}
+.pay .note{text-align:left}
