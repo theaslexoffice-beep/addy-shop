@@ -46,7 +46,16 @@
       geo_wait: 'Finding you…', geo_ok: 'Location added — about {k} km from the store.',
       geo_far: 'You seem to be about {k} km from the store, outside our 5 km delivery area. You can still send the order — Addy will confirm on WhatsApp.',
       geo_err: 'Couldn’t get your location. No problem — your address is enough.',
-      geo_rm: 'Remove', geo_near: 'Nearest area: {a}',
+      geo_rm: 'Remove', geo_near: 'Nearest area: {a}', geo_change: 'Change on map',
+      geo_map: 'Pick on map', geo_link: 'Paste Google Maps link',
+      map_t: 'Pick your delivery spot', map_hint: 'Move the map so the pin sits on your home', map_ok: 'Confirm this location',
+      map_d: 'About {k} km from the store', map_far: 'About {k} km from the store — outside our 5 km area',
+      map_load: 'Loading map…', map_fail: 'Couldn’t load the map. Use your location or paste a Google Maps link instead.',
+      link_ph: 'Paste link, or coordinates like 22.0871, 82.1392', link_go: 'Use this',
+      link_bad: 'Couldn’t read a location from this. Paste the Google Maps share link, or coordinates like 22.0871, 82.1392.',
+      link_short: 'Got your Google Maps link — we’ll open your link to find the address.',
+      link_how: 'How to copy your location from Google Maps',
+      link_steps: ['Open Google Maps → long-press your home (a red pin drops) → Share → Copy link, then paste it here.', 'Google Maps kholiye → ghar par long-press → Share → Copy link → yahan paste kijiye.'],
       again_h: 'Order again', again_s: 'Your last order · {d} · {n} items', again_btn: 'Order again',
       again_skip: 'Not available today, skipped: {list}', again_none: 'None of these items are available today.',
       again_done: 'Added to cart at today’s prices.',
@@ -125,7 +134,16 @@
       geo_wait: 'लोकेशन ढूँढ रहे हैं…', geo_ok: 'लोकेशन जुड़ गई — स्टोर से लगभग {k} किमी।',
       geo_far: 'आप स्टोर से लगभग {k} किमी दूर लग रहे हैं, हमारे 5 किमी एरिया से बाहर। फिर भी ऑर्डर भेज सकते हैं — Addy WhatsApp पर कन्फ़र्म करेगा।',
       geo_err: 'लोकेशन नहीं मिल पाई। कोई बात नहीं — पता काफ़ी है।',
-      geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}',
+      geo_rm: 'हटाएँ', geo_near: 'सबसे पास का एरिया: {a}', geo_change: 'मैप पर बदलें',
+      geo_map: 'मैप पर चुनें', geo_link: 'Google Maps लिंक पेस्ट करें',
+      map_t: 'डिलीवरी की जगह चुनें', map_hint: 'मैप को खिसकाएँ ताकि पिन आपके घर पर हो', map_ok: 'यही लोकेशन सही है',
+      map_d: 'स्टोर से लगभग {k} किमी', map_far: 'स्टोर से लगभग {k} किमी — हमारे 5 किमी एरिया से बाहर',
+      map_load: 'मैप खुल रहा है…', map_fail: 'मैप नहीं खुल पाया। अपनी लोकेशन इस्तेमाल करें या Google Maps लिंक पेस्ट करें।',
+      link_ph: 'लिंक पेस्ट करें, या 22.0871, 82.1392 जैसे कोऑर्डिनेट', link_go: 'इस्तेमाल करें',
+      link_bad: 'इससे लोकेशन नहीं मिल पाई। Google Maps का शेयर लिंक या 22.0871, 82.1392 जैसे कोऑर्डिनेट पेस्ट करें।',
+      link_short: 'आपका Google Maps लिंक मिल गया — हम लिंक खोलकर पता देख लेंगे।',
+      link_how: 'Google Maps से अपनी लोकेशन कैसे कॉपी करें',
+      link_steps: ['Google Maps खोलें → अपने घर पर देर तक दबाएँ (लाल पिन लगेगा) → Share → Copy link → यहाँ पेस्ट करें।'],
       again_h: 'फिर से ऑर्डर करें', again_s: 'आपका पिछला ऑर्डर · {d} · {n} आइटम', again_btn: 'फिर से ऑर्डर करें',
       again_skip: 'आज उपलब्ध नहीं, छोड़ दिए: {list}', again_none: 'इनमें से कोई भी आइटम आज उपलब्ध नहीं है।',
       again_done: 'आज के दाम पर कार्ट में जोड़ दिया।',
@@ -167,7 +185,7 @@
   /* ---------- state ---------- */
   var LS = { cart: 'addy.cart.v1', cust: 'addy.cust.v1', lang: 'addy.lang', snap: 'addy.snap.v1', order: 'addy.order.v1', last: 'addy.last.v1' };
   var D = null, P = {}, lang = 'en', cart = {}, sel = {}, view = null, order = null;
-  var cust = { name: '', phone: '', loc: null, other: null, addr: '', geo: null };
+  var cust = { name: '', phone: '', loc: null, other: null, addr: '', geo: null, mapLink: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -369,6 +387,8 @@
   /* ---------- sheets ---------- */
   function openSheet(v, title, back) {
     var was = view; view = v;
+    if (v !== 'map') closeMap();
+    $('sheet').classList.toggle('full', v === 'map');
     $('shTitle').textContent = title; $('shBack').hidden = !back;
     $('ov').hidden = false; document.body.classList.add('lock'); $('cartbar').hidden = true;
     if (!was) { try { history.pushState({ sheet: 1 }, ''); } catch (e) { } $('sheet').focus(); }
@@ -376,7 +396,7 @@
   }
   function closeSheet(fromPop) {
     if (!view) return;
-    view = null; $('ov').hidden = true; document.body.classList.remove('lock');
+    view = null; closeMap(); $('sheet').classList.remove('full'); $('ov').hidden = true; document.body.classList.remove('lock');
     if (!fromPop && history.state && history.state.sheet) { try { history.back(); } catch (e) { } }
     var u = new URL(location.href);
     if (u.searchParams.has('p')) { u.searchParams.delete('p'); try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { } }
@@ -465,15 +485,84 @@
     });
     return h + '<button type="button" class="other" data-act="loc-other">' + t('other') + '</button>';
   }
+  /* ---------- delivery pin: GPS, map, or a pasted Google Maps link / "lat, lng" ---------- */
+  var linkOpen = false, linkErr = false;
   function geoHtml() {
-    var g = cust.geo;
-    if (!g) return '<button type="button" class="geo" data-act="geo">' + ic('pin', 20) + t('geo') + '</button><p class="fine" style="margin-top:6px">' + t('geo_opt') + '</p>';
-    if (g.wait) return '<div class="note"><span class="e">📡</span><span>' + t('geo_wait') + '</span></div>';
-    if (g.err) return '<div class="note warn"><span class="e">📍</span><span>' + t('geo_err') + '</span></div>';
-    var k = g.d.toFixed(1);
-    return '<div class="note' + (g.d > D.store.radius_km ? ' warn' : '') + '"><span class="e">📍</span><span>' + t(g.d > D.store.radius_km ? 'geo_far' : 'geo_ok', { k: k }) +
-      ' <button type="button" class="link" style="min-height:0;padding:12px 6px;margin:-12px 0" data-act="geo-rm">' + t('geo_rm') + '</button></span></div>';
+    var g = cust.geo, rm = ' <button type="button" class="link geo-x" data-act="geo-rm">' + t('geo_rm') + '</button>';
+    if (g && g.wait) return '<div class="note"><span class="e">📡</span><span>' + t('geo_wait') + '</span></div>';
+    if (g && g.lat) {
+      var k = g.d.toFixed(1);
+      return '<div class="note' + (g.d > D.store.radius_km ? ' warn' : '') + '"><span class="e">📍</span><span>' + t(g.d > D.store.radius_km ? 'geo_far' : 'geo_ok', { k: k }) +
+        ' <button type="button" class="link geo-x" data-act="map">' + t('geo_change') + '</button>' + rm + '</span></div>';
+    }
+    if (cust.mapLink) return '<div class="note"><span class="e">🔗</span><span>' + t('link_short') + '<small class="geo-l">' + esc(cust.mapLink) + '</small>' + rm + '</span></div>';
+    var h = g && g.err ? '<div class="note warn"><span class="e">📍</span><span>' + t('geo_err') + '</span></div>' : '';
+    h += '<div class="geo-3"><button type="button" class="geo" data-act="geo">' + ic('pin', 20) + t('geo') + '</button>' +
+      '<button type="button" class="geo" data-act="map">🗺️ ' + t('geo_map') + '</button>' +
+      '<button type="button" class="geo" data-act="link-open" aria-expanded="' + linkOpen + '">🔗 ' + t('geo_link') + '</button></div>';
+    if (linkOpen) {
+      h += '<div class="geo-link' + (linkErr ? ' err' : '') + '"><input class="inp" id="cLink" type="url" inputmode="url" autocomplete="off" maxlength="2000" placeholder="' + esc(t('link_ph')) + '">' +
+        '<button type="button" class="btn sm" data-act="link-use">' + t('link_go') + '</button></div>' +
+        (linkErr ? '<div class="em" style="display:block">' + t('link_bad') + '</div>' : '') +
+        '<details class="how"><summary>' + t('link_how') + '</summary><ol>' + t('link_steps').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></details>';
+    }
+    return h + '<p class="fine" style="margin-top:6px">' + t('geo_opt') + '</p>';
   }
+  /* "lat, lng" text or a full Google Maps URL -> {lat, lon}; short share links -> {link}; else null. */
+  function parseMapInput(raw) {
+    var s = String(raw || '').trim(); if (!s) return null;
+    var u = s; try { u = decodeURIComponent(s); } catch (e) { }
+    var m = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(u) ||
+      /!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/.exec(u) ||
+      /[?&](?:q|query|ll|sll|center|destination|daddr)=(?:loc:)?\s*(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(u) ||
+      /@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/.exec(u);
+    if (m) { var la = +m[1], lo = +m[2]; if (Math.abs(la) <= 90 && Math.abs(lo) <= 180 && (la || lo)) return { lat: la, lon: lo }; }
+    var l = /^(?:https?:\/\/)?((?:maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|share\.google)\/[A-Za-z0-9_\-\/?=&.]+)$/i.exec(s);
+    if (l && s.length <= 100) return { link: 'https://' + l[1] };
+    return null;
+  }
+  var map = null, mapLib = null;
+  function loadLeaflet() {
+    if (mapLib) return mapLib;
+    mapLib = new Promise(function (ok, bad) {
+      var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'vendor/leaflet/leaflet.css'; document.head.appendChild(c);
+      var j = document.createElement('script'); j.src = 'vendor/leaflet/leaflet.js'; j.async = true;
+      j.onload = function () { window.L ? ok(window.L) : bad(); }; j.onerror = function () { mapLib = null; bad(); };
+      document.head.appendChild(j);
+    });
+    return mapLib;
+  }
+  function mapDist() {
+    if (!map) return;
+    var c = map.getCenter(), d = hav(D.store.lat, D.store.lon, c.lat, c.lng), far = d > D.store.radius_km;
+    var el = $('mapD'); if (el) { el.textContent = t(far ? 'map_far' : 'map_d', { k: d.toFixed(1) }); el.className = 'map-d' + (far ? ' far' : ''); }
+  }
+  function openMap() {
+    readForm();
+    openSheet('map', t('map_t'), true);
+    $('shBody').innerHTML = '<div class="mapw"><div id="map" role="application" aria-label="' + esc(t('map_t')) + '"></div>' +
+      '<div class="map-pin" aria-hidden="true"><svg width="36" height="48" viewBox="0 0 24 32"><path fill="#B3261E" stroke="#fff" stroke-width="1.5" d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1Z"/><circle cx="12" cy="11" r="4" fill="#fff"/></svg></div>' +
+      '<div class="map-hint">' + t('map_hint') + '</div><div class="map-msg" id="mapMsg">' + t('map_load') + '</div></div>';
+    $('shFoot').innerHTML = '<p class="map-d" id="mapD">&nbsp;</p><button type="button" class="btn" data-act="map-ok" disabled>' + t('map_ok') + '</button>';
+    var g = cust.geo && cust.geo.lat ? [cust.geo.lat, cust.geo.lon, 17] : cust.loc ? [cust.loc.lat, cust.loc.lon, 16] : [D.store.lat, D.store.lon, 14];
+    loadLeaflet().then(function (L) {
+      if (view !== 'map') return;
+      $('mapMsg').hidden = true;
+      map = L.map('map', { zoomControl: true, attributionControl: true }).setView([g[0], g[1]], g[2]);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map);
+      L.circle([D.store.lat, D.store.lon], { radius: D.store.radius_km * 1000, color: '#1F7A3D', weight: 2, fillColor: '#2E9A50', fillOpacity: .06, interactive: false }).addTo(map);
+      L.circleMarker([D.store.lat, D.store.lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#2F422E', fillOpacity: 1 }).bindTooltip('Adwait Farms').addTo(map);
+      map.on('move', mapDist); mapDist();
+      var b = document.querySelector('[data-act="map-ok"]'); if (b) b.disabled = false;
+      if (!(cust.geo && cust.geo.lat) && navigator.permissions && navigator.geolocation) {   // start at the GPS fix only if already allowed
+        navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+          if (p.state === 'granted') navigator.geolocation.getCurrentPosition(function (pos) { if (map) map.setView([pos.coords.latitude, pos.coords.longitude], 17); }, function () { }, { timeout: 8000, maximumAge: 60000 });
+        }).catch(function () { });
+      }
+    }).catch(function () { var m = $('mapMsg'); if (m) m.textContent = t('map_fail'); });
+  }
+  function closeMap() { if (map) { try { map.remove(); } catch (e) { } map = null; } }
   function renderCheckout() {
     var T0 = totals(); if (!T0.n) return renderCart();
     openSheet('checkout', t('checkout'), true);
@@ -532,6 +621,7 @@
     m.push('Phone: ' + normPhone(cust.phone));
     m.push('Locality: ' + (cust.other != null ? cust.other + ' (NOT IN LIST — please confirm we deliver here)' : cust.loc.n + ' (' + cust.loc.km + ' km)'));
     m.push('Address: ' + cust.addr);
+    if (cust.mapLink && !(cust.geo && cust.geo.lat)) m.push('Map link: ' + cust.mapLink + ' (customer shared; please open)');
     if (cust.geo && cust.geo.lat) {
       m.push('Map: https://maps.google.com/?q=' + cust.geo.lat.toFixed(6) + ',' + cust.geo.lon.toFixed(6) +
         ' (~' + cust.geo.d.toFixed(1) + ' km from store' + (cust.geo.d > D.store.radius_km ? ', OUTSIDE 5 km — please confirm' : '') + ')');
@@ -549,12 +639,18 @@
     return {
       code: code, name: cust.name, phone: normPhone(cust.phone),
       locality: cust.other != null ? cust.other : cust.loc.n, locality_km: cust.other != null ? '' : cust.loc.km, not_listed: cust.other != null,
-      address: cust.addr, lat: cust.geo && cust.geo.lat ? +cust.geo.lat.toFixed(6) : '', lon: cust.geo && cust.geo.lon ? +cust.geo.lon.toFixed(6) : '',
+      address: addrWithLink(), lat: cust.geo && cust.geo.lat ? +cust.geo.lat.toFixed(6) : '', lon: cust.geo && cust.geo.lon ? +cust.geo.lon.toFixed(6) : '',
       items: T0.lines.map(function (l) { return { sku: l.v.sku, name: l.p.name, pack: l.v.l, qty: l.q, price: l.v.p }; }),
       items_total: T0.items, delivery: T0.fee, grand_total: T0.grand, slot: SLOT_MSG[slot()], prices_date: D.date,
       lang: lang, client_ts: new Date().toISOString(), ua: (navigator.userAgent || '').slice(0, 160),
       website: ($('cWebsite') && $('cWebsite').value) || ''
     };
+  }
+  /* The backend has no map_link field: a short share link travels at the end of the address (≤200 chars). */
+  function addrWithLink() {
+    if (!cust.mapLink || (cust.geo && cust.geo.lat)) return cust.addr;
+    var suf = ' · Map link: ' + cust.mapLink;
+    return cust.addr.slice(0, Math.max(5, 200 - suf.length)) + suf;
   }
   function placeWeb() {
     if (placing || (cust.other == null && cust.loc && !cust.loc.ok)) return;
@@ -690,7 +786,7 @@
     share: function (b) { share(b.dataset.id); },
     cart: function () { renderCart(view === 'cart'); },
     checkout: function () { renderCheckout(); },
-    back: function () { if (view === 'sent') renderCheckout(); else { readForm(); renderCart(); } },
+    back: function () { if (view === 'sent' || view === 'map') renderCheckout(); else { readForm(); renderCart(); } },
     close: function () { if (view === 'checkout') readForm(); closeSheet(); },
     clear: function () { if (confirm(t('clear_q'))) { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); renderCart(true); } },
     clearq: function () { $('q').value = ''; renderList(); $('q').focus(); },
@@ -701,10 +797,19 @@
     geo: function () {
       if (!navigator.geolocation) { cust.geo = { err: 1 }; return refreshGeo(); }
       cust.geo = { wait: 1 }; refreshGeo();
-      navigator.geolocation.getCurrentPosition(function (pos) { setGeo(pos.coords.latitude, pos.coords.longitude); },
+      navigator.geolocation.getCurrentPosition(function (pos) { setGeo(pos.coords.latitude, pos.coords.longitude, 'gps'); },
         function () { cust.geo = { err: 1 }; refreshGeo(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
     },
-    'geo-rm': function () { cust.geo = null; refreshGeo(); },
+    'geo-rm': function () { cust.geo = null; cust.mapLink = null; linkOpen = false; linkErr = false; refreshGeo(); },
+    map: function () { openMap(); },
+    'map-ok': function () { if (!map) return; var c = map.getCenter(); renderCheckout(); setGeo(c.lat, c.lng, 'map'); var gb = $('geoBox'); if (gb) gb.scrollIntoView({ block: 'center' }); },
+    'link-open': function () { linkOpen = !linkOpen; linkErr = false; refreshGeo(); if (linkOpen && $('cLink')) $('cLink').focus(); },
+    'link-use': function () {
+      var r = parseMapInput($('cLink') && $('cLink').value);
+      if (!r) { linkErr = true; var v = $('cLink').value; refreshGeo(); $('cLink').value = v; $('cLink').focus(); return; }
+      linkOpen = false; linkErr = false;
+      if (r.link) { cust.geo = null; cust.mapLink = r.link; refreshGeo(); } else setGeo(r.lat, r.lon, 'link');
+    },
     order: function () { placeOrder(); },
     again: function () { orderAgain(); },
     place: function () { placeWeb(); },
@@ -717,9 +822,9 @@
     },
     'sent-done': function () { var ids = lines().map(function (l) { return l.p.id; }); cart = {}; save(LS.cart, cart); snap(); ids.forEach(updCard); order = null; save(LS.order, null); closeSheet(); scrollTo(0, 0); }
   };
-  function setGeo(lat, lon) {
+  function setGeo(lat, lon, src) {
     var d = hav(D.store.lat, D.store.lon, lat, lon);
-    cust.geo = { lat: lat, lon: lon, d: d };
+    cust.geo = { lat: lat, lon: lon, d: d, src: src || 'gps' }; cust.mapLink = null;
     if (!cust.loc && cust.other == null && d <= D.store.radius_km) {  // suggest the nearest serviceable area
       var best = null, bd = 1e9;
       D.localities.forEach(function (l) { var x = hav(lat, lon, l.lat, l.lon); if (l.ok && x < bd) { bd = x; best = l; } });
@@ -775,7 +880,7 @@
     if (pid && P[pid]) { var el = document.querySelector('.card[data-id="' + pid + '"]'); if (el) el.scrollIntoView({ block: 'center' }); renderProduct(pid); }
     else if (h && $(h)) { setTimeout(function () { $(h).scrollIntoView(); setChip(h); }, 0); }
     setInterval(function () { if (!view) renderStatic(); }, 5 * 60000);  // keep the delivery message honest across 11 AM / 10 PM
-    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, placeWeb: placeWeb, renderAgain: renderAgain, refresh: function () { renderStatic(); renderList(); renderBar(); } };
+    Addy.api = { totals: totals, buildMessage: buildMessage, setQty: setQty, cust: cust, act: ACT, setGeo: setGeo, renderCart: renderCart, renderCheckout: renderCheckout, renderProduct: renderProduct, slot: slot, placeWeb: placeWeb, parseMapInput: parseMapInput, payload: function () { return payload('A0000-TEST'); }, renderAgain: renderAgain, refresh: function () { renderStatic(); renderList(); renderBar(); } };
     document.dispatchEvent(new Event('addy:ready'));
   }
   fetch('data/catalog.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function (e) {

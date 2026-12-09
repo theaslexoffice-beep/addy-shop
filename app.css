@@ -284,3 +284,27 @@ body.searching .hero{display:none}
 .again-th img,.again-th .th{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none;background:var(--g50);display:grid;place-items:center;font-size:20px}
 .again-n{grid-column:1/2;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
 .again .btn{grid-column:2;grid-row:2/4;width:auto;padding:0 14px}
+/* delivery pin: 3 ways + map sheet */
+.geo-3{display:grid;grid-template-columns:1fr;gap:8px}
+.geo-3 .geo{min-height:46px}
+@media(min-width:420px){.geo-3{grid-template-columns:1fr 1fr}.geo-3 .geo:first-child{grid-column:1/-1}}
+.geo-x{min-height:0;padding:12px 6px;margin:-12px 0}
+.geo-l{display:block;font-size:12px;color:var(--muted);word-break:break-all;margin-top:2px}
+.geo-link{display:flex;gap:8px;margin-top:10px}
+.geo-link .inp{flex:1;min-width:0}
+.geo-link.err .inp{border-color:var(--red)}
+.geo-link .btn{width:auto;flex:none;padding:0 14px}
+.how{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.how summary{cursor:pointer;color:var(--g600);font-weight:600;min-height:32px;display:flex;align-items:center}
+.how ol{padding-left:20px;list-style:decimal;margin-top:4px}
+.how li{margin:3px 0}
+.sheet.full{height:94vh;height:94dvh}
+.sheet.full .sh-body{padding:0;overflow:hidden;display:flex}
+.mapw{position:relative;flex:1;min-height:300px}
+#map{position:absolute;inset:0;background:#e8eee4}
+.map-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:500;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.map-hint{position:absolute;left:12px;right:12px;top:10px;z-index:500;background:rgba(255,253,248,.94);border-radius:10px;padding:8px 12px;font-size:13.5px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12);pointer-events:none}
+.map-msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);z-index:400}
+.map-d{text-align:center;font-size:14px;margin-bottom:8px;color:var(--ink);font-weight:600}
+.map-d.far{color:var(--amber-ink)}
+.btn[disabled]{opacity:.55}
